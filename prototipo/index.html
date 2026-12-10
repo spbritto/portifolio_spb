@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Britto · Desenvolvedor</title>
+<style>
+  :root{
+    --bg:#07080c; --bg2:#0d0f16; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.08);
+    --text:#e9ebf2; --muted:#9097a8; --dim:#5d6475;
+    --a1:#7c5cff; --a2:#22d3ee; --a3:#34d399;
+    --grad:linear-gradient(120deg,var(--a1),var(--a2));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ph{outline:1px dashed rgba(251,191,36,.5);outline-offset:3px;border-radius:4px}
+  .ph-note{display:inline-block;font-size:11px;color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle;font-weight:500}
+
+  /* fundo */
+  .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .bg-fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.45}
+  .orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.35}
+  .orb.o1{width:520px;height:520px;background:var(--a1);top:-180px;left:-120px}
+  .orb.o2{width:460px;height:460px;background:var(--a2);top:-120px;right:-140px;opacity:.22}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .logo i{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;transition:.2s}
+  .btn-p{background:var(--text);color:var(--bg)}
+  .btn-p:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(124,92,255,.35)}
+  .btn-g{border:1px solid var(--line);background:var(--card)}
+  .btn-g:hover{border-color:rgba(255,255,255,.2)}
+  .btn-sm{padding:8px 14px;font-size:13px}
+
+  /* hero */
+  .hero{padding:110px 0 90px;display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;margin-bottom:26px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 4px rgba(52,211,153,.15);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+  h1{font-size:clamp(38px,5.2vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-bottom:22px}
+  .lead{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:34px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+  .stats b{display:block;font-size:26px;letter-spacing:-.02em}
+  .stats span{font-size:13px;color:var(--dim)}
+
+  /* terminal */
+  .term{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(124,92,255,.08);overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg)}
+  .term-h{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .term-h i{width:11px;height:11px;border-radius:50%;background:#2a2e3a}
+  .term-h i:nth-child(1){background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
+  .term pre{padding:22px;font-size:13.5px;line-height:1.85;color:var(--muted);white-space:pre-wrap}
+  .k{color:#c4b5fd}.s{color:#67e8f9}.c{color:var(--dim)}.g{color:var(--a3)}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--a2);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* seções */
+  section{padding:90px 0}
+  .eyebrow{font-size:13px;color:var(--a2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+  .sub{color:var(--muted);max-width:600px;margin-bottom:50px}
+
+  /* projetos */
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;margin-bottom:28px;transition:.3s}
+  .proj:hover{border-color:rgba(124,92,255,.35);box-shadow:0 20px 60px -25px rgba(124,92,255,.4)}
+  .proj.rev{grid-template-columns:1fr 1fr}
+  .proj.rev .p-info{order:2}
+  .p-info{padding:44px}
+  .p-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--a3);background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);padding:4px 11px;border-radius:99px;margin-bottom:20px}
+  .p-info h3{font-size:30px;letter-spacing:-.02em;margin-bottom:12px}
+  .p-info p{color:var(--muted);margin-bottom:22px}
+  .p-list{list-style:none;margin-bottom:26px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+  .p-list li::before{content:"→";color:var(--a2);margin-right:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02)}
+  .p-visual{position:relative;min-height:380px;display:grid;place-items:center;padding:36px;overflow:hidden}
+  .v-fin{background:radial-gradient(circle at 30% 20%,rgba(52,211,153,.22),transparent 60%),radial-gradient(circle at 80% 90%,rgba(34,211,238,.18),transparent 55%),var(--bg2)}
+  .v-ver{background:radial-gradient(circle at 70% 20%,rgba(124,92,255,.28),transparent 60%),radial-gradient(circle at 20% 90%,rgba(236,72,153,.15),transparent 55%),var(--bg2)}
+
+  /* mock app */
+  .mock{width:100%;max-width:400px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(12,14,20,.85);box-shadow:0 30px 60px -15px rgba(0,0,0,.8);padding:18px;font-size:12px}
+  .mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--muted)}
+  .mock-top b{color:var(--text);font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:10px}
+  .kpi span{color:var(--dim);font-size:10px}
+  .kpi b{display:block;font-size:14px;margin-top:2px}
+  .up{color:var(--a3)}.down{color:#f87171}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:96px;padding:10px;background:rgba(255,255,255,.03);border-radius:9px;border:1px solid var(--line)}
+  .bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--a3),rgba(52,211,153,.25))}
+  .bars i:nth-child(even){background:linear-gradient(180deg,var(--a2),rgba(34,211,238,.2))}
+  .rows{margin-top:12px;display:grid;gap:6px}
+  .row{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.025)}
+  .path{display:grid;gap:10px}
+  .step{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+  .step em{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;background:rgba(124,92,255,.18);color:#c4b5fd;flex-shrink:0}
+  .step.done em{background:rgba(52,211,153,.18);color:var(--a3)}
+  .step .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+  .step .bar i{display:block;height:100%;background:var(--grad)}
+  .step div{flex:1}
+
+  /* sobre / skills */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  .avatar{aspect-ratio:1;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));display:grid;place-items:center;font-size:72px;font-weight:800;letter-spacing:-.04em;position:relative;overflow:hidden}
+  .avatar small{position:absolute;bottom:14px;font-size:11px;font-weight:500;color:#fbbf24;letter-spacing:0}
+  .about p{color:var(--muted);margin-bottom:18px;font-size:16.5px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  .card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px;transition:.25s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16)}
+  .card .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;background:rgba(124,92,255,.14);color:#c4b5fd;font-size:18px}
+  .card h4{font-size:16px;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--muted);margin:0}
+  .card .chips{margin:14px 0 0}
+
+  /* timeline */
+  .tl{position:relative;padding-left:34px}
+  .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--a1),var(--a2),transparent)}
+  .tl-item{position:relative;padding:0 0 38px}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a2)}
+  .tl-item .when{font-size:13px;color:var(--dim);margin-bottom:4px}
+  .tl-item h4{font-size:19px;letter-spacing:-.01em}
+  .tl-item .org{color:var(--a2);font-size:14.5px;margin-bottom:8px}
+  .tl-item p{color:var(--muted);font-size:15px;max-width:680px}
+
+  /* contato */
+  .contact{border:1px solid var(--line);border-radius:28px;padding:70px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(124,92,255,.22),transparent 65%),var(--card);position:relative;overflow:hidden}
+  .contact h2{font-size:clamp(32px,4.5vw,52px)}
+  .contact .sub{margin:0 auto 34px}
+  .contact .cta{justify-content:center}
+  footer{padding:40px 0;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:90px}
+  footer .wrap{display:flex;justify-content:space-between}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:880px){
+    nav ul{display:none}
+    .hero,.about,.proj,.proj.rev{grid-template-columns:1fr}
+    .proj.rev .p-info{order:0}
+    .term{transform:none}
+    .grid3{grid-template-columns:1fr}
+    .p-info{padding:30px}
+    .stats{gap:22px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><i>SB</i>Samuel Britto</a>
+    <ul>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#carreira">Carreira</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-p btn-sm">Vamos conversar</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="badge"><span class="dot"></span>Disponível para novos projetos</div>
+    <h1>Construo software que <span class="grad-text">resolve problemas reais.</span></h1>
+    <p class="lead">Sou <b style="color:var(--text)">Samuel Britto</b>, analista de sistemas e desenvolvedor. Crio produtos web do back-end à interface e uso IA para acelerar a entrega. Hoje mantenho dois sistemas em produção: o <b style="color:var(--text)">Fin Balance</b> e o <b style="color:var(--text)">Vereda</b>.</p>
+    <div class="cta">
+      <a href="#projetos" class="btn btn-p">Ver projetos →</a>
+      <a href="#" class="btn btn-g">GitHub</a>
+      <a href="#" class="btn btn-g">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div><b class="grad-text">2</b><span>produtos em produção</span></div>
+      <div><b class="ph">X+</b><span>anos de experiência</span></div>
+      <div><b>MBA</b><span>Eng. de Software com IA</span></div>
+    </div>
+  </div>
+  <div class="term rv">
+    <div class="term-h"><i></i><i></i><i></i></div>
+<pre class="mono"><span class="c">// samuel.ts</span>
+<span class="k">const</span> dev = {
+  nome: <span class="s">"Samuel Britto"</span>,
+  papel: <span class="s">"Analista de Sistemas"</span>,
+  stack: [<span class="s">"TypeScript"</span>, <span class="s">"Python"</span>, <span class="s">"SQL"</span>],
+  foco: [<span class="s">"Produto"</span>, <span class="s">"IA aplicada"</span>],
+  emProducao: [<span class="s">"Fin Balance"</span>, <span class="s">"Vereda"</span>],
+};
+
+<span class="g">$</span> dev.status()
+<span class="g">✓</span> pronto para o próximo desafio <span class="cursor"></span></pre>
+  </div>
+</header>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow mono">01 · Projetos</div>
+      <h2>Produtos em uso, não só exercícios.</h2>
+      <p class="sub">Dois sistemas que projetei, desenvolvi e mantenho em produção, usados por pessoas reais todos os dias.</p>
+    </div>
+
+    <article class="proj rv">
+      <div class="p-info">
+        <span class="p-tag"><span class="dot"></span>Em produção</span>
+        <h3>Fin Balance</h3>
+        <p class="ph">Plataforma de gestão financeira que centraliza receitas, despesas e metas e mostra a saúde financeira em painéis claros. <span class="ph-note">texto provisório</span></p>
+        <ul class="p-list">
+          <li class="ph">Painel com indicadores em tempo real</li>
+          <li class="ph">Categorização e relatórios mensais</li>
+          <li class="ph">Controle de metas e orçamento</li>
+        </ul>
+        <div class="chips ph"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
+        <div class="cta"><a href="#" class="btn btn-p btn-sm">Acessar sistema ↗</a><a href="#" class="btn btn-g btn-sm">Estudo de caso</a></div>
+      </div>
+      <div class="p-visual v-fin">
+        <div class="mock">
+          <div class="mock-top"><b>Fin Balance</b><span>Dezembro ▾</span></div>
+          <div class="kpis">
+            <div class="kpi"><span>Receitas</span><b class="up">R$ 12,4k</b></div>
+            <div class="kpi"><span>Despesas</span><b class="down">R$ 7,9k</b></div>
+            <div class="kpi"><span>Saldo</span><b>R$ 4,5k</b></div>
+          </div>
+          <div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:74%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:92%"></i></div>
+          <div class="rows">
+            <div class="row"><span>Moradia</span><span class="down">− R$ 2.100</span></div>
+            <div class="row"><span>Salário</span><span class="up">+ R$ 9.800</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj rev rv">
+      <div class="p-info">
+        <span class="p-tag"><span class="dot"></span>Em produção</span>
+        <h3>Vereda</h3>
+        <p class="ph">Descrição do Vereda: qual problema resolve, para quem foi feito e o resultado que entrega. <span class="ph-note">aguardando conteúdo</span></p>
+        <ul class="p-list">
+          <li class="ph">Funcionalidade principal 1</li>
+          <li class="ph">Funcionalidade principal 2</li>
+          <li class="ph">Funcionalidade principal 3</li>
+        </ul>
+        <div class="chips ph"><span class="chip">Stack</span><span class="chip">a</span><span class="chip">definir</span></div>
+        <div class="cta"><a href="#" class="btn btn-p btn-sm">Acessar sistema ↗</a><a href="#" class="btn btn-g btn-sm">Estudo de caso</a></div>
+      </div>
+      <div class="p-visual v-ver">
+        <div class="mock">
+          <div class="mock-top"><b>Vereda</b><span>Minha trilha</span></div>
+          <div class="path">
+            <div class="step done"><em>✓</em><div>Etapa concluída<div class="bar"><i style="width:100%"></i></div></div></div>
+            <div class="step done"><em>✓</em><div>Etapa concluída<div class="bar"><i style="width:100%"></i></div></div></div>
+            <div class="step"><em>3</em><div>Em andamento<div class="bar"><i style="width:58%"></i></div></div></div>
+            <div class="step"><em>4</em><div>Próxima etapa<div class="bar"><i style="width:0"></i></div></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="avatar rv"><span class="grad-text">SB</span><small>foto aqui</small></div>
+    <div class="rv">
+      <div class="eyebrow mono">02 · Sobre</div>
+      <h2>Do requisito ao deploy.</h2>
+      <p class="ph">Sou analista de sistemas e gosto de entender o problema antes de escrever a primeira linha de código. Atuo do levantamento de requisitos à entrega em produção. <span class="ph-note">bio a confirmar</span></p>
+      <p>Hoje curso o MBA em Engenharia de Software com IA e aplico esses conceitos nos meus projetos: agentes, RAG, avaliação de prompts e automação do desenvolvimento.</p>
+      <div class="grid3">
+        <div class="card"><div class="ic">⌘</div><h4>Desenvolvimento</h4><p>Aplicações web completas, do back-end à interface.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span></div></div>
+        <div class="card"><div class="ic">◆</div><h4>Dados & SQL</h4><p>Modelagem, consultas e ferramentas de produtividade.</p><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span></div></div>
+        <div class="card"><div class="ic">✦</div><h4>IA aplicada</h4><p>LLMs, RAG e agentes integrados a produtos reais.</p><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARREIRA -->
+<section id="carreira">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow mono">03 · Carreira</div>
+      <h2>Trajetória</h2>
+      <p class="sub">Linha do tempo provisória. Vou preencher com os dados do seu LinkedIn. <span class="ph-note">aguardando LinkedIn</span></p>
+    </div>
+    <div class="tl">
+      <div class="tl-item rv"><div class="when mono">2025 — atual</div><h4>MBA em Engenharia de Software com IA</h4><div class="org">Full Cycle</div><p>Design docs com IA, projetos greenfield, refatoração assistida, ingestão e busca semântica, avaliação de prompts.</p></div>
+      <div class="tl-item rv"><div class="when mono ph">20XX — atual</div><h4 class="ph">Analista de Sistemas</h4><div class="org ph">Empresa</div><p class="ph">Principais responsabilidades e resultados.</p></div>
+      <div class="tl-item rv"><div class="when mono ph">20XX — 20XX</div><h4 class="ph">Cargo anterior</h4><div class="org ph">Empresa</div><p class="ph">Principais responsabilidades e resultados.</p></div>
+      <div class="tl-item rv"><div class="when mono ph">20XX</div><h4 class="ph">Formação acadêmica</h4><div class="org ph">Instituição</div><p class="ph">Curso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="eyebrow mono">04 · Contato</div>
+      <h2>Tem um projeto em mente?<br><span class="grad-text">Vamos tirar do papel.</span></h2>
+      <p class="sub">Estou aberto a oportunidades, parcerias e conversas sobre tecnologia.</p>
+      <div class="cta">
+        <a href="#" class="btn btn-p">✉ E-mail</a>
+        <a href="#" class="btn btn-g">LinkedIn</a>
+        <a href="#" class="btn btn-g">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Samuel Britto</span><span class="mono">feito com código e café ☕</span></div></footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
