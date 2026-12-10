@@ -2,7 +2,7 @@
 
 Site pessoal de apresentação: quem sou, meus projetos em produção (**Fin Balance** e **Vereda**) e minha trajetória como analista de sistemas e desenvolvedor.
 
-🔗 **https://spbritto.github.io/portifolio_spb/**
+🔗 **https://portifoliospb.vercel.app/**
 
 ## Estrutura
 
@@ -23,4 +23,4 @@ python3 -m http.server 8000   # http://localhost:8000
 
 ## Publicação
 
-Cada push na `main` publica o site no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
+Hospedado na Vercel (preset **Other**, sem build). Cada push na `main` publica em produção, e os outros branches ganham um preview.
