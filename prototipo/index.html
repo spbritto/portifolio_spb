@@ -112,6 +112,10 @@
   /* sobre / skills */
   .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
   .avatar{aspect-ratio:1;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));display:grid;place-items:center;font-size:72px;font-weight:800;letter-spacing:-.04em;position:relative;overflow:hidden}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:saturate(.95) contrast(1.03)}
+  .avatar:has(img){border-radius:50%;max-width:340px;box-shadow:0 0 0 6px rgba(124,92,255,.15),0 0 60px -10px rgba(34,211,238,.35)}
+  .avatar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,8,12,.55));}
+  .loc{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;margin-top:14px}
   .avatar small{position:absolute;bottom:14px;font-size:11px;font-weight:500;color:#fbbf24;letter-spacing:0}
   .about p{color:var(--muted);margin-bottom:18px;font-size:16.5px}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
@@ -130,7 +134,12 @@
   .tl-item .when{font-size:13px;color:var(--dim);margin-bottom:4px}
   .tl-item h4{font-size:19px;letter-spacing:-.01em}
   .tl-item .org{color:var(--a2);font-size:14.5px;margin-bottom:8px}
-  .tl-item p{color:var(--muted);font-size:15px;max-width:680px}
+  .tl-item p{color:var(--muted);font-size:15px;max-width:720px}
+  .tl-group{font-size:13px;color:var(--dim);margin:-2px 0 18px;letter-spacing:.02em}
+  .tl-item.cur::before{background:var(--a2);box-shadow:0 0 0 6px rgba(34,211,238,.15)}
+  .tl-item .chips{margin:12px 0 0}
+  .grid2{grid-template-columns:repeat(2,1fr);margin-top:14px}
+  @media (max-width:880px){.grid2{grid-template-columns:1fr}}
 
   /* contato */
   .contact{border:1px solid var(--line);border-radius:28px;padding:70px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(124,92,255,.22),transparent 65%),var(--card);position:relative;overflow:hidden}
@@ -173,9 +182,9 @@
 
 <header class="wrap hero">
   <div>
-    <div class="badge"><span class="dot"></span>Disponível para novos projetos</div>
+    <div class="badge"><span class="dot"></span>Analista de Sistemas · Grupo Energisa</div>
     <h1>Construo software que <span class="grad-text">resolve problemas reais.</span></h1>
-    <p class="lead">Sou <b style="color:var(--text)">Samuel Britto</b>, analista de sistemas e desenvolvedor. Crio produtos web do back-end à interface e uso IA para acelerar a entrega. Hoje mantenho dois sistemas em produção: o <b style="color:var(--text)">Fin Balance</b> e o <b style="color:var(--text)">Vereda</b>.</p>
+    <p class="lead">Sou <b style="color:var(--text)">Samuel Britto</b>, analista de sistemas e desenvolvedor com mais de 13 anos de experiência, do ERP ao sistema fiscal corporativo. Trabalho em todo o ciclo de vida do software e uso IA para entregar mais e melhor. Fora do trabalho principal, mantenho dois produtos em produção: o <b style="color:var(--text)">Fin Balance</b> e o <b style="color:var(--text)">Vereda</b>.</p>
     <div class="cta">
       <a href="#projetos" class="btn btn-p">Ver projetos →</a>
       <a href="https://github.com/spbritto" target="_blank" rel="noopener" class="btn btn-g">GitHub</a>
@@ -183,7 +192,7 @@
     </div>
     <div class="stats">
       <div><b class="grad-text">2</b><span>produtos em produção</span></div>
-      <div><b class="ph">X+</b><span>anos de experiência</span></div>
+      <div><b>13+</b><span>anos de experiência</span></div>
       <div><b>MBA</b><span>Eng. de Software com IA</span></div>
     </div>
   </div>
@@ -193,8 +202,10 @@
 <span class="k">const</span> dev = {
   nome: <span class="s">"Samuel Britto"</span>,
   papel: <span class="s">"Analista de Sistemas"</span>,
-  stack: [<span class="s">"TypeScript"</span>, <span class="s">"Python"</span>, <span class="s">"SQL"</span>],
-  foco: [<span class="s">"Produto"</span>, <span class="s">"IA aplicada"</span>],
+  base: <span class="s">"Cataguases, MG"</span>,
+  stack: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"Python"</span>,
+          <span class="s">"PowerBuilder"</span>, <span class="s">"Oracle"</span>],
+  foco: [<span class="s">"Arquitetura"</span>, <span class="s">"IA aplicada"</span>],
   emProducao: [<span class="s">"Fin Balance"</span>, <span class="s">"Vereda"</span>],
 };
 
@@ -273,16 +284,17 @@
 <!-- SOBRE -->
 <section id="sobre">
   <div class="wrap about">
-    <div class="avatar rv"><span class="grad-text">SB</span><small>foto aqui</small></div>
+    <div class="rv"><div class="avatar"><img src="foto.jpg" alt="Foto de Samuel Britto"></div><div class="loc">📍 Cataguases, Minas Gerais · Brasil</div></div>
     <div class="rv">
       <div class="eyebrow mono">02 · Sobre</div>
       <h2>Do requisito ao deploy.</h2>
-      <p class="ph">Sou analista de sistemas e gosto de entender o problema antes de escrever a primeira linha de código. Atuo do levantamento de requisitos à entrega em produção. <span class="ph-note">bio a confirmar</span></p>
-      <p>Hoje curso o MBA em Engenharia de Software com IA e aplico esses conceitos nos meus projetos: agentes, RAG, avaliação de prompts e automação do desenvolvimento.</p>
+      <p>Sou profissional de tecnologia com experiência sólida em desenvolvimento e gestão de sistemas. Atuo em todo o ciclo de vida do software, da definição de requisitos à implantação em produção, com soluções escaláveis, seguras e alinhadas ao negócio.</p>
+      <p>No Grupo Energisa, trabalho na fábrica de software com foco no core contábil e fiscal da companhia e ajudo a levar IA para o processo de desenvolvimento. Em paralelo, curso o MBA em Engenharia de Software com IA na Full Cycle.</p>
+      <p>Meu objetivo é usar IA e inovação em software para otimizar operações, transformar processos e gerar soluções de alto valor.</p>
       <div class="grid3">
-        <div class="card"><div class="ic">⌘</div><h4>Desenvolvimento</h4><p>Aplicações web completas, do back-end à interface.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span></div></div>
-        <div class="card"><div class="ic">◆</div><h4>Dados & SQL</h4><p>Modelagem, consultas e ferramentas de produtividade.</p><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span></div></div>
-        <div class="card"><div class="ic">✦</div><h4>IA aplicada</h4><p>LLMs, RAG e agentes integrados a produtos reais.</p><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span></div></div>
+        <div class="card"><div class="ic">⌘</div><h4>Web moderna</h4><p>Aplicações completas, do back-end à interface.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Next.js</span></div></div>
+        <div class="card"><div class="ic">◆</div><h4>Sistemas corporativos</h4><p>Sistemas críticos de negócio, contábeis e fiscais.</p><div class="chips"><span class="chip">PowerBuilder</span><span class="chip">Oracle</span><span class="chip">.NET</span></div></div>
+        <div class="card"><div class="ic">✦</div><h4>Arquitetura & IA</h4><p>Arquitetura de sistemas, práticas ágeis e integração com IA.</p><div class="chips"><span class="chip">Python</span><span class="chip">Agile</span><span class="chip">DevOps</span></div></div>
       </div>
     </div>
   </div>
@@ -294,13 +306,21 @@
     <div class="rv">
       <div class="eyebrow mono">03 · Carreira</div>
       <h2>Trajetória</h2>
-      <p class="sub">Linha do tempo provisória. Vou preencher com os dados do seu LinkedIn. <span class="ph-note">aguardando LinkedIn</span></p>
+      <p class="sub">Mais de 13 anos de experiência: começou com ERPs e infraestrutura e hoje está nos sistemas fiscais de um dos maiores grupos de energia do país.</p>
     </div>
     <div class="tl">
-      <div class="tl-item rv"><div class="when mono">2025 — atual</div><h4>MBA em Engenharia de Software com IA</h4><div class="org">Full Cycle</div><p>Design docs com IA, projetos greenfield, refatoração assistida, ingestão e busca semântica, avaliação de prompts.</p></div>
-      <div class="tl-item rv"><div class="when mono ph">20XX — atual</div><h4 class="ph">Analista de Sistemas</h4><div class="org ph">Empresa</div><p class="ph">Principais responsabilidades e resultados.</p></div>
-      <div class="tl-item rv"><div class="when mono ph">20XX — 20XX</div><h4 class="ph">Cargo anterior</h4><div class="org ph">Empresa</div><p class="ph">Principais responsabilidades e resultados.</p></div>
-      <div class="tl-item rv"><div class="when mono ph">20XX</div><h4 class="ph">Formação acadêmica</h4><div class="org ph">Instituição</div><p class="ph">Curso.</p></div>
+      <div class="tl-item cur rv"><div class="when mono">mai 2022 — atual</div><h4>Analista de Desenvolvimento de Sistemas II</h4><div class="org">Grupo Energisa · Cataguases, MG</div><p>Desenvolvimento de projetos de média e alta complexidade na fábrica de software do grupo, com foco no core contábil e fiscal. Sustentação de sistemas legados em PowerBuilder + Oracle, integrações com stacks modernas como .NET e iniciativas de IA no desenvolvimento de software.</p><div class="chips"><span class="chip">PowerBuilder</span><span class="chip">Oracle</span><span class="chip">.NET</span><span class="chip">API REST</span><span class="chip">IA</span></div></div>
+      <div class="tl-item rv"><div class="when mono">out 2020 — mai 2022</div><h4>Analista de Desenvolvimento de Sistemas I</h4><div class="org">Grupo Energisa</div><p>Desenvolvimento e manutenção de sistemas corporativos, com otimização de processos internos e mais confiabilidade nas operações. Suporte e evolução de soluções críticas de negócio, com estabilidade e aderência às demandas regulatórias.</p></div>
+      <div class="tl-item rv"><div class="when mono">set 2018 — out 2020</div><h4>Assistente de TI II</h4><div class="org">Grupo Energisa · Cataguases, MG</div><p>Análise e desenvolvimento de software em PowerBuilder integrado ao Oracle. Manutenção de sistemas e suporte à equipe de desenvolvimento.</p></div>
+      <div class="tl-item rv"><div class="when mono">jul 2015 — set 2018</div><h4>Analista de Suporte</h4><div class="org">Miba Group · Cataguases, MG</div><p>Monitoramento de servidores e serviços críticos, rotinas de backup e recuperação de dados, gestão do domínio de rede corporativo e suporte técnico aos usuários.</p></div>
+      <div class="tl-item rv"><div class="when mono">abr 2013 — jul 2015</div><h4>Desenvolvedor de Software</h4><div class="org">Alt-C Sistemas · Cataguases, MG</div><p>Análise, desenvolvimento e manutenção de ERPs em Delphi. Criação de apps Android (Basic4Android) para força de vendas, com emissão e controle de pedidos em campo.</p><div class="chips"><span class="chip">Delphi</span><span class="chip">Android</span><span class="chip">ERP</span></div></div>
+    </div>
+    <div class="rv" style="margin-top:40px">
+      <div class="eyebrow mono">Formação</div>
+      <div class="grid3 grid2">
+        <div class="card"><div class="ic">🎓</div><h4>MBA em Engenharia de Software com IA</h4><p>Full Cycle · jul 2025 — 2026</p><p style="margin-top:8px">Desenvolvimento e arquitetura de software com produtividade da IA.</p></div>
+        <div class="card"><div class="ic">🎓</div><h4>Bacharelado em Sistemas de Informação</h4><p>Faculdade Doctum Cataguases · 2012 — 2015</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -321,7 +341,7 @@
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 Samuel Britto</span><span class="mono">feito com código e café ☕</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Samuel Britto · Cataguases, MG</span><span class="mono">feito com código e café ☕</span></div></footer>
 
 <script>
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
