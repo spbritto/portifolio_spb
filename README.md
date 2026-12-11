@@ -1,15 +1,15 @@
 # Portfólio · Samuel Britto
 
-Site pessoal de apresentação: quem sou, meus projetos em produção (**Fin Balance** e **Vereda**) e minha trajetória como analista de sistemas e desenvolvedor.
+Site pessoal de apresentação: quem sou, como penso, os produtos autorais que construí (**FinBalance** e **Vereda**) e as experiências que moldaram minha atuação em engenharia de software. A trajetória cronológica completa fica no LinkedIn.
 
 🔗 **https://portifoliospb.vercel.app/**
 
 ## Estrutura
 
 ```
-index.html            página única (Projetos, Sobre, Carreira, Contato)
+index.html            página única (Apresentação, Produtos autorais, Experiência aplicada, Abordagem, Contato)
 assets/css/style.css  tema escuro, layout e animações
-assets/js/main.js     revelação das seções ao rolar
+assets/js/main.js     revelação das seções ao rolar, menu do celular e destaque da seção atual
 assets/img/           foto e favicon
 ```
 
